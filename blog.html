@@ -271,6 +271,7 @@ body{padding-bottom:68px;}
 .lm-form button{padding:12px 18px;border-radius:var(--r-pill);background:var(--forest);color:#fff;font-size:14px;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;border:none;}
 .lm-note{font-size:11px;color:var(--ink-soft);text-align:center;margin-top:3px;}
 @media(min-width:600px){.lm-form{flex-direction:row;}.lm-form input{flex:1;}}
+.footer-langs a{display:inline-block;padding:8px 2px;color:var(--cream);text-decoration:underline;text-underline-offset:3px;}
 </style>
 </head>
 <body>
@@ -336,7 +337,7 @@ body{padding-bottom:68px;}
       </div>
     </div>
     <p>Or enter your email for more tips — the evidence-based 5-step method for calming toddler meltdowns — with 10 exact scripts. Free, in English, French &amp; Spanish.</p>
-    <form class="lm-form" onsubmit="handleLM(event)"><input type="email" placeholder="Your email address" required/><button type="submit">Send me the guide →</button></form>
+    <form class="lm-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleLM(event)"><input type="hidden" name="access_key" value="ea3522de-0d98-420c-9935-17e12cda9abe"/><input type="hidden" name="subject" value="New tips page signup — First Light Parenting"/><input type="email" name="email" placeholder="Your email address" required/><button type="submit">Send me the guide →</button></form>
     <div class="lm-note" id="lm-note">No spam. Unsubscribe any time.</div>
   </div>
 </div></section>
@@ -372,7 +373,7 @@ body{padding-bottom:68px;}
           <ul>
             <li><a href="https://www.instagram.com/firstlightparentinguk" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="blog.html">Tips for parents</a></li>
-            <li><a href="#contact">Newsletter</a></li>
+            <li><a href="index.html#contact">Newsletter</a></li>
             <li><a href="mailto:hello@firstlightparenting.co.uk">hello@firstlightparenting.co.uk</a></li>
           </ul>
         </div>
@@ -380,6 +381,7 @@ body{padding-bottom:68px;}
     </div>
     <div class="footer-base">
       <span>© 2026 First Light Parenting · Camille Le Boulba</span>
+      <span class="footer-langs"><a href="index.html" lang="en">English</a> · <a href="fr.html" lang="fr">Français</a> · <a href="es.html" lang="es">Español</a></span>
       <span>Privacy Policy · Terms · DBS Verified</span>
     </div>
   </div>
@@ -388,6 +390,28 @@ const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 <script>
-function handleLM(e){e.preventDefault();document.getElementById('lm-note').textContent='✓ Check your inbox!';e.target.reset();}
+function handleLM(e) {
+  e.preventDefault();
+  const msg = document.getElementById('lm-note');
+  const btn = e.target.querySelector('button[type=submit]');
+  const data = new FormData(e.target);
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  fetch('https://api.web3forms.com/submit', { method:'POST', body: data })
+    .then(r => r.json())
+    .then(res => {
+      if (res.success) {
+        msg.textContent = '✓ Check your inbox — your free guide is on its way!';
+        msg.style.color = 'var(--forest)'; msg.style.fontWeight = '500';
+        e.target.reset(); btn.textContent = 'Sent ✓';
+      } else {
+        msg.textContent = 'Something went wrong — please try again.';
+        msg.style.color = '#c0392b'; btn.disabled = false; btn.textContent = 'Try again';
+      }
+    })
+    .catch(() => {
+      msg.textContent = 'Something went wrong — please try again.';
+      msg.style.color = '#c0392b'; btn.disabled = false; btn.textContent = 'Try again';
+    });
+}
 </script>
 </body></html>

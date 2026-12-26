@@ -450,6 +450,7 @@ details.fq[open] summary::after{transform:rotate(45deg);}
 .stage-card h3{font-size:23px;color:var(--forest);margin-bottom:10px;}
 .stage-card p{font-size:15px;color:var(--ink-mid);line-height:1.65;font-weight:300;}
 @media(min-width:860px){.stage-grid{grid-template-columns:repeat(3,1fr);gap:20px;}.stage-card{padding:32px 28px;}}
+.footer-langs a{display:inline-block;padding:8px 2px;color:var(--cream);text-decoration:underline;text-underline-offset:3px;}
 </style>
 </head>
 <body>
@@ -839,7 +840,7 @@ details.fq[open] summary::after{transform:rotate(45deg);}
             <option value="General question">General question</option>
             <option value="Something else">Something else</option>
           </select>
-          <textarea name="message" placeholder="Tell me a little about what's going on with your little one — and what you're hoping for…" required></textarea>
+          <textarea name="message" placeholder="Tell me a little about what's going on at home — and what you're hoping for…" required></textarea>
           <button type="submit">Send message →</button>
           <div class="cf-note" id="contact-msg">I reply personally to every message.</div>
         </form>
@@ -897,15 +898,12 @@ details.fq[open] summary::after{transform:rotate(45deg);}
     </div>
     <div class="footer-base">
       <span>© 2026 First Light Parenting · Camille Le Boulba</span>
+      <span class="footer-langs"><a href="index.html" lang="en">English</a> · <a href="fr.html" lang="fr">Français</a> · <a href="es.html" lang="es">Español</a></span>
       <span>Privacy Policy · Terms · DBS Verified</span>
     </div>
   </div>
 </footer>
 <div class="sticky-bar"><a href="index.html#cta" class="btn btn-amber btn-full">Book your free 20-minute call →</a></div>
-<script>
-const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.07});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
 
 <script>
 // Scroll reveal
